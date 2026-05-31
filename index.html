@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтерактивні елементи сторінки</title>
+    <!-- Підключення зовнішнього файлу стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. ВИПАДАЮЧЕ МЕНЮ (DROPDOWN) -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Interactive<span>Site</span></div>
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownBtn">Меню послуг ▾</button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <a href="#" class="gallery-trigger" data-index="0">UI/UX Дизайн</a>
+                    <a href="#" class="gallery-trigger" data-index="1">Веб-розробка</a>
+                    <a href="#" class="gallery-trigger" data-index="2">SEO Оптимізація</a>
+                </div>
+            </div>
+            <button class="open-modal-btn" id="openModalBtn">Зв'язатися</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1>Лабораторна робота: Інтерактивні елементи</h1>
+        <p>Усі компоненти на цій сторінці реагують на дії користувача за допомогою анімацій CSS та обробників подій JavaScript.</p>
+
+        <!-- 2. ІНТЕРАКТИВНА ГАЛЕРЕЯ ЗОБРАЖЕНЬ -->
+        <section class="gallery-section">
+            <h2>Галерея проектів</h2>
+            <p class="hint">Натисніть на картинку, щоб переглянути її у великому розмірі</p>
+            
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://static.tildacdn.com/tild3161-6436-4631-a132-316634366664/photo.jpg" alt="UI/UX Дизайн" class="gallery-img" data-index="0">
+                    <div class="gallery-info"><h3>UI/UX Дизайн</h3></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://leipzig-ua.com/header.webp?v=1760079257" alt="Веб-розробка" class="gallery-img" data-index="1">
+                    <div class="gallery-info"><h3>Веб-розробка</h3></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://webmasterai.eu/wp-content/uploads/seo-optimizaciya-poiskovaya-optimizaciya-sajta-1024x683.png" alt="SEO Оптимізація" class="gallery-img" data-index="2">
+                    <div class="gallery-info"><h3>SEO Маркетинг</h3></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ З ВАЛІДАЦІЄЮ -->
+        <section class="form-section">
+            <h2>Форма зворотного зв'язку</h2>
+            <form id="feedbackForm" class="feedback-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Ваше ім'я (мінімум 3 символи)</label>
+                    <input type="text" id="username" placeholder="Іван">
+                    <span class="error-message" id="nameError">Ім'я занадто коротке</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="useremail">Електронна пошта</label>
+                    <input type="email" id="useremail" placeholder="example@mail.com">
+                    <span class="error-message" id="emailError">Введіть коректний email</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="usermessage">Повідомлення</label>
+                    <textarea id="usermessage" rows="4" placeholder="Ваше запитання..."></textarea>
+                    <span class="error-message" id="messageError">Повідомлення не може бути порожнім</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Надіслати</button>
+                <div class="form-success" id="formSuccess">Форму успішно відправлено! Дякуємо.</div>
+            </form>
+        </section>
+    </main>
+
+    <!-- 4. СПЛИВАЮЧЕ МОДАЛЬНЕ ВІКНО (MODAL) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <div class="modal-content">
+                <h3>Замовити консультацію</h3>
+                <p>Залиште ваші контакти, і наш менеджер зв'яжеться з вами найближчим часом для обговорення деталей.</p>
+                <button class="submit-btn" id="modalActionBtn">Зрозуміло</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. КНОПКА "ВГОРУ" (SCROLL-TO-TOP) -->
+    <button class="scroll-btn" id="scrollToTopBtn" title="Вгору">↑</button>
+
+    <!-- Підключення зовнішнього файлу JavaScript -->
+    <script src="index.js"></script>
+</body>
+</html>
